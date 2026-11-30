@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Послуги | Repair Workshop</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/ui.css">
+    <link rel="stylesheet" href="../css/services.css">
+</head>
+<body>
+    <div class="app">
+        <div id="sidebar-container"></div>
+        <main class="main-content">
+            <div id="page-header">
+                <h1>Послуги</h1>
+                <p>Управління послугами ремонтної майстерні</p>
+            </div>
+            <section class="content">
+                <button type="button" id="add-service-btn" class="btn-primary">
+                    Додати послугу
+                </button>
+                <form id="service-form" class="service-form" hidden>
+                    <h3>Нова послуга</h3>
+                    <label for="service-name">Назва послуги</label>
+                    <input
+                        type="text"
+                        id="service-name"
+                        placeholder="Наприклад: Заміна дисплея"
+                        required
+                    >
+                    <label for="service-description">Опис послуги</label>
+                    <textarea
+                        id="service-description"
+                        placeholder="Короткий опис послуги"
+                        rows="3"
+                    ></textarea>
+                    <label for="service-price">Вартість (грн)</label>
+                    <input
+                        type="number"
+                        id="service-price"
+                        min="0"
+                        step="0.01"
+                        placeholder="Наприклад: 500"
+                        required
+                    >
+                    <button type="submit" class="btn-primary">Зберегти</button>
+                    <button type="button" id="cancel-service-btn" class="btn-secondary">
+                        Скасувати
+                    </button>
+                </form>
+                <div class="services-filters">
+                    <input
+                        type="text"
+                        id="service-search"
+                        placeholder="Пошук послуги за назвою..."
+                    >
+                    <select id="filter-price">
+                        <option value="">Усі ціни</option>
+                        <option value="0-500">До 500 грн</option>
+                        <option value="500-1000">500–1000 грн</option>
+                        <option value="1000-999999">Понад 1000 грн</option>
+                    </select>
+
+                    <button type="button" id="reset-service-filters" class="btn-secondary">
+                        Скинути фільтри
+                    </button>
+                </div>
+
+                <p id="services-count"></p>
+
+                <table class="sortable-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Назва послуги</th>
+                            <th>Опис</th>
+                            <th>Вартість</th>
+                            <th>Дії</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="services-table"></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/auth.js"></script>
+
+    <script src="../js/ui.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/services.js"></script>
+    <script src="../js/tableSort.js"></script>
+</body>
+</html>

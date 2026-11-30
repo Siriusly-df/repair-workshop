@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Замовлення | Repair Workshop</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/ui.css">
+    <link rel="stylesheet" href="../css/searchSelect.css">
+    <link rel="stylesheet" href="../css/orders.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <div id="sidebar-container"></div>
+
+        <main class="main-content">
+            <div id="page-header">
+                <h1>Замовлення</h1>
+                <p>Управління ремонтними замовленнями майстерні</p>
+            </div>
+
+            <div class="content">
+                <section class="order-form-section admin-only">
+                    <h2 id="form-title">Створення замовлення</h2>
+                    <form id="order-form">
+                        <input type="hidden" id="order-id">
+                        <div class="form-group">
+                            <label for="device">Пристрій клієнта</label>
+                            <div class="device-picker">
+                                <select id="device" required data-searchable data-search-placeholder="Модель, власник або серійний номер...">
+                                    <option value="">Оберіть пристрій</option>
+                                </select>
+                                <button type="button" id="quick-add-toggle" class="btn-secondary">
+                                    + Новий пристрій
+                                </button>
+                            </div>
+
+                            <div id="quick-add-panel" class="quick-add" hidden>
+                                <div class="quick-add-title">Новий пристрій</div>
+
+                                <div class="quick-mode">
+                                    <label>
+                                        <input type="radio" name="quick-client-mode" value="existing" checked>
+                                        Існуючий клієнт
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="quick-client-mode" value="new">
+                                        Новий клієнт
+                                    </label>
+                                </div>
+
+                                <div id="quick-existing-client">
+                                    <select id="quick-client-select" data-searchable data-search-placeholder="Почніть вводити ПІБ або телефон...">
+                                        <option value="">Оберіть клієнта</option>
+                                    </select>
+                                </div>
+
+                                <div id="quick-new-client" class="quick-grid" hidden>
+                                    <input type="text" id="quick-client-name" placeholder="ПІБ клієнта *">
+                                    <input type="tel" id="quick-client-phone" placeholder="Телефон *">
+                                    <input type="email" id="quick-client-email" placeholder="Email">
+                                </div>
+
+                                <div class="quick-grid">
+                                    <input type="text" id="quick-device-type" list="device-types" placeholder="Тип пристрою *">
+                                    <input type="text" id="quick-device-brand" placeholder="Виробник *">
+                                    <input type="text" id="quick-device-model" placeholder="Модель *">
+                                    <input type="text" id="quick-device-serial" placeholder="Серійний номер">
+                                </div>
+                                <datalist id="device-types"></datalist>
+
+                                <div class="quick-error" id="quick-add-error" hidden></div>
+
+                                <div class="quick-actions">
+                                    <button type="button" id="quick-add-save" class="btn-primary">
+                                        Додати й обрати
+                                    </button>
+                                    <button type="button" id="quick-add-cancel" class="btn-secondary">
+                                        Скасувати
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="technician">Майстер</label>
+                            <select id="technician">
+                                <option value="">Не призначено</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="problem-description">Опис проблеми</label>
+                            <textarea
+                                id="problem-description"
+                                placeholder="Опишіть несправність пристрою"
+                                required
+                            ></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="parts-cost">Вартість запчастин (грн)</label>
+                            <input
+                                type="number"
+                                id="parts-cost"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Статус замовлення</label>
+                            <select id="status" required>
+                                <option value="Pending">Очікує виконання</option>
+                                <option value="In Progress">У процесі</option>
+                                <option value="Completed">Завершено</option>
+                                <option value="Cancelled">Скасовано</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Послуги</label>
+                            <div class="service-selection">
+                                <select id="service">
+                                    <option value="">Оберіть послугу</option>
+                                </select>
+                                <input
+                                    type="number"
+                                    id="service-quantity"
+                                    min="1"
+                                    value="1"
+                                    placeholder="Кількість"
+                                >
+                                <button type="button" id="add-service-btn" class="btn-primary">
+                                    Додати
+                                </button>
+                            </div>
+                            <div id="selected-services">
+                                <p class="empty-services">
+                                    Послуги ще не додані
+                                </p>
+                            </div>
+                        </div>
+                        <div class="order-total">
+                            <span>Загальна вартість:</span>
+                            <strong id="total-cost">0.00 грн</strong>
+                        </div>
+                        <div class="form-buttons">
+                            <button type="submit" id="submit-btn" class="btn-primary">
+                                Створити замовлення
+                            </button>
+                            <button
+                                type="button"
+                                id="cancel-edit-btn"
+                                class="btn-secondary"
+                                hidden
+                            >
+                                Скасувати редагування
+                            </button>
+                        </div>
+                    </form>
+                </section>
+                <section class="orders-list-section">
+                    <h2>Список замовлень</h2>
+                    <div class="orders-filters">
+                        <input
+                            type="text"
+                            id="search-order"
+                            placeholder="Пошук за клієнтом, пристроєм або проблемою..."
+                        >
+                        <select id="filter-status">
+                            <option value="">Усі статуси</option>
+                            <option value="Pending">Очікує виконання</option>
+                            <option value="In Progress">У процесі</option>
+                            <option value="Completed">Завершено</option>
+                            <option value="Cancelled">Скасовано</option>
+                        </select>
+                        <button type="button" id="reset-filters-btn" class="btn-secondary">
+                            Скинути фільтри
+                        </button>
+                    </div>
+                    <div class="table-container">
+
+                        <table class="sortable-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Клієнт</th>
+                                    <th>Пристрій</th>
+                                    <th>Майстер</th>
+                                    <th>Дата прийому</th>
+                                    <th>Статус</th>
+                                    <th>Вартість</th>
+                                    <th>Дії</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table-body">
+                                <tr>
+                                    <td colspan="8">Завантаження замовлень...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/auth.js"></script>
+
+    <script src="../js/ui.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/searchSelect.js"></script>
+    <script src="../js/quickAdd.js"></script>
+    <script src="../js/orders.js"></script>
+    <script src="../js/tableSort.js"></script>
+
+</body>
+</html>

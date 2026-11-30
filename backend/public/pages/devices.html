@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пристрої | Repair Workshop</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/ui.css">
+    <link rel="stylesheet" href="../css/searchSelect.css">
+    <link rel="stylesheet" href="../css/devices.css">
+</head>
+<body>
+    <div class="app">
+        <div id="sidebar-container"></div>
+
+        <main class="main-content">
+            <div id="page-header">
+                <h1>Пристрої</h1>
+                <p>Управління пристроями клієнтів ремонтної майстерні</p>
+            </div>
+
+            <section class="content">
+                <button type="button" id="add-device-btn" class="btn-primary admin-only">
+                    Додати пристрій
+                </button>
+
+                <form id="device-form" class="device-form" hidden>
+                    <h3>Новий пристрій</h3>
+
+                    <label for="device-client">Власник пристрою</label>
+                    <select id="device-client" required data-searchable data-search-placeholder="Почніть вводити ПІБ або телефон...">
+                        <option value="">Оберіть клієнта</option>
+                    </select>
+
+                    <label for="device-type">Тип пристрою</label>
+                    <input
+                        type="text"
+                        id="device-type"
+                        placeholder="Наприклад: Ноутбук"
+                        required
+                    >
+
+                    <label for="device-brand">Виробник</label>
+                    <input
+                        type="text"
+                        id="device-brand"
+                        placeholder="Наприклад: ASUS"
+                        required
+                    >
+
+                    <label for="device-model">Модель</label>
+                    <input
+                        type="text"
+                        id="device-model"
+                        placeholder="Наприклад: VivoBook 15"
+                        required
+                    >
+
+                    <label for="device-serial">Серійний номер</label>
+                    <input
+                        type="text"
+                        id="device-serial"
+                        placeholder="Серійний номер"
+                    >
+
+                    <button type="submit" class="btn-primary">Зберегти</button>
+                    <button type="button" id="cancel-device-btn" class="btn-secondary">
+                        Скасувати
+                    </button>
+                </form>
+
+                <div class="devices-filters">
+                    <input
+                        type="text"
+                        id="device-search"
+                        placeholder="Пошук за власником, брендом, моделлю..."
+                    >
+
+                    <select id="filter-device-type">
+                        <option value="">Усі типи пристроїв</option>
+                    </select>
+
+                    <select id="filter-device-brand">
+                        <option value="">Усі виробники</option>
+                    </select>
+
+                    <select id="filter-device-client" data-searchable data-search-placeholder="Усі клієнти">
+                        <option value="">Усі клієнти</option>
+                    </select>
+
+                    <button type="button" id="reset-device-filters" class="btn-secondary">
+                        Скинути фільтри
+                    </button>
+                </div>
+
+                <p id="devices-count"></p>
+
+                <table class="sortable-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Власник</th>
+                            <th>Тип</th>
+                            <th>Виробник</th>
+                            <th>Модель</th>
+                            <th>Серійний номер</th>
+                            <th>Дії</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="devices-table"></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/searchSelect.js"></script>
+    <script src="../js/devices.js"></script>
+    <script src="../js/tableSort.js"></script>
+</body>
+</html>

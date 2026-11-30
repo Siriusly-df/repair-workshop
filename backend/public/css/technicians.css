@@ -1,0 +1,342 @@
+#add-technician-btn {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: 0.2s;
+}
+
+#add-technician-btn:hover {
+    background: #1d4ed8;
+}
+
+.technician-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin-bottom: 25px;
+}
+
+.technician-form[hidden] {
+    display: none;
+}
+
+.technician-form h3 {
+    margin-bottom: 5px;
+}
+
+.technician-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.technician-form input {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+.technician-form input:focus {
+    border-color: #2563eb;
+}
+
+.technician-form button {
+    padding: 11px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #2563eb;
+    color: white;
+    transition: 0.2s;
+}
+
+.technician-form button[type="submit"]:hover {
+    background: #1d4ed8;
+}
+
+.technician-form button[type="button"] {
+    background: #64748b;
+}
+
+.technician-form button[type="button"]:hover {
+    background: #475569;
+}
+
+.technicians-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 12px;
+    margin: 20px 0;
+    align-items: center;
+}
+
+.technicians-filters input,
+.technicians-filters select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.technicians-filters button {
+    padding: 10px 14px;
+    white-space: nowrap;
+}
+
+#technicians-count {
+    margin: 10px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .technicians-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .technicians-filters input {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 500px) {
+    .technicians-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .technicians-filters input {
+        grid-column: auto;
+    }
+}
+
+.technician-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.technician-status.is-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.technician-status.is-dismissed {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.technician-load {
+    display: block;
+    margin-top: 5px;
+    color: #64748b;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+tr.is-dismissed td {
+    color: #94a3b8;
+}
+
+tr.is-dismissed td:last-child {
+    color: inherit;
+}
+
+.dismiss-btn,
+.restore-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.dismiss-btn {
+    border: 1px solid #fca5a5;
+    background: #ffffff;
+    color: #b91c1c;
+}
+
+.dismiss-btn:hover {
+    background: #fef2f2;
+}
+
+.restore-btn {
+    border: 1px solid #86efac;
+    background: #ffffff;
+    color: #15803d;
+}
+
+.restore-btn:hover {
+    background: #f0fdf4;
+}
+
+#technicians-table .table-actions {
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 118px;
+}
+
+#technicians-table td {
+    padding: 13px 12px;
+}
+
+.account-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.account-login {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    color: #1e293b;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 5px;
+}
+
+.account-none {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.account-btn {
+    padding: 5px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.account-btn:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+}
+
+.create-account-btn {
+    border-color: #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.create-account-btn:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.account-dialog {
+    width: min(420px, calc(100vw - 32px));
+    margin: auto;
+    padding: 26px;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+}
+
+.account-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.account-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.account-form h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.account-subtitle {
+    margin: -8px 0 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.account-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.account-field[hidden] {
+    display: none;
+}
+
+.account-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.account-field input {
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+.account-field input:focus {
+    border-color: #2563eb;
+}
+
+.account-hint {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.account-error {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.account-error[hidden] {
+    display: none;
+}
+
+.account-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.account-actions .ui-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}

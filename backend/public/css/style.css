@@ -1,0 +1,268 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #1e293b;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.app > #sidebar-container {
+    display: flex;
+}
+
+.main-content {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.main-content h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.main-content p {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.content {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: #f8fafc;
+}
+
+th,
+td {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+td {
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+button,
+.btn {
+    font-family: Arial, sans-serif;
+}
+
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.2s,
+        border-color 0.2s,
+        box-shadow 0.2s,
+        transform 0.1s;
+}
+
+.btn:active,
+.btn-primary:active,
+.btn-secondary:active,
+.btn-danger:active,
+.btn-edit:active,
+.edit-btn:active,
+.delete-btn:active {
+    transform: translateY(1px);
+}
+
+.btn:focus-visible,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-danger:focus-visible,
+.btn-edit:focus-visible,
+.edit-btn:focus-visible,
+.delete-btn:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.25);
+    outline-offset: 2px;
+}
+
+.btn-primary,
+.btn-edit {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-edit:hover,
+.edit-btn:hover {
+    background: #1d4ed8;
+}
+
+.btn-secondary {
+    background: #64748b;
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    background: #475569;
+}
+
+.btn-danger,
+.delete-btn {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.btn-danger:hover,
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+.edit-btn,
+.delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 7px 11px;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s,
+        box-shadow 0.2s,
+        transform 0.1s;
+}
+
+.edit-btn {
+    background: #2563eb;
+}
+
+.edit-btn:disabled,
+.delete-btn:disabled,
+.btn:disabled,
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-danger:disabled,
+.btn-edit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+@media (max-width: 768px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+
+th.sortable {
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+th.sortable:hover {
+    color: #1e293b;
+}
+
+th.sortable::after {
+    content: '↕';
+    display: inline-block;
+    margin-left: 6px;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+th.sortable.sorted-asc,
+th.sortable.sorted-desc {
+    color: #2563eb;
+}
+
+th.sortable.sorted-asc::after {
+    content: '▲';
+    color: #2563eb;
+    font-size: 10px;
+}
+
+th.sortable.sorted-desc::after {
+    content: '▼';
+    color: #2563eb;
+    font-size: 10px;
+}
+
+th.sortable:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.25);
+    outline-offset: -3px;
+}
+
+.role-technician .admin-only,
+.role-technician .edit-btn,
+.role-technician .delete-btn,
+.role-technician .edit-order-btn,
+.role-technician .delete-order-btn {
+    display: none !important;
+}
+
+.role-technician .orders-list-section th:nth-child(4),
+.role-technician .orders-list-section td:nth-child(4),
+.role-technician .orders-list-section th:nth-child(8),
+.role-technician .orders-list-section td:nth-child(8),
+.role-technician table:has(#devices-table) th:last-child,
+.role-technician #devices-table td:last-child:not([colspan]) {
+    display: none;
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Майстри | Repair Workshop</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/ui.css">
+    <link rel="stylesheet" href="../css/technicians.css">
+</head>
+<body>
+    <div class="app">
+        <div id="sidebar-container"></div>
+        <main class="main-content">
+            <div id="page-header">
+                <h1>Майстри</h1>
+                <p>Управління майстрами ремонтної майстерні</p>
+            </div>
+            <section class="content">
+                <button type="button" id="add-technician-btn" class="btn-primary">
+                    Додати майстра
+                </button>
+                <form id="technician-form" class="technician-form" hidden>
+                    <h3>Новий майстер</h3>
+                    <label for="technician-name">ПІБ майстра</label>
+                    <input
+                        type="text"
+                        id="technician-name"
+                        placeholder="Введіть ПІБ"
+                        required
+                    >
+                    <label for="technician-phone">Телефон</label>
+                    <input
+                        type="tel"
+                        id="technician-phone"
+                        placeholder="+380..."
+                        required
+                    >
+                    <label for="technician-email">Email</label>
+                    <input
+                        type="email"
+                        id="technician-email"
+                        placeholder="example@email.com"
+                    >
+                    <label for="technician-specialization">Спеціалізація</label>
+                    <input
+                        type="text"
+                        id="technician-specialization"
+                        placeholder="Наприклад: Ремонт смартфонів"
+                        required
+                    >
+                    <button type="submit" class="btn-primary">Зберегти</button>
+
+                    <button type="button" id="cancel-technician-btn" class="btn-secondary">
+                        Скасувати
+                    </button>
+                </form>
+                <div class="technicians-filters">
+                    <input
+                        type="text"
+                        id="technician-search"
+                        placeholder="Пошук за ПІБ, телефоном або email..."
+                    >
+                    <select id="filter-specialization">
+                        <option value="">Усі спеціалізації</option>
+                    </select>
+                    <select id="filter-active">
+                        <option value="">Усі майстри</option>
+                        <option value="active">Працюють</option>
+                        <option value="dismissed">Звільнені</option>
+                    </select>
+
+                    <button type="button" id="reset-technician-filters" class="btn-secondary">
+                        Скинути фільтри
+                    </button>
+                </div>
+                <p id="technicians-count"></p>
+                <table class="sortable-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>ПІБ</th>
+                            <th>Телефон</th>
+                            <th>Email</th>
+                            <th>Спеціалізація</th>
+                            <th>Обліковий запис</th>
+                            <th>Статус</th>
+                            <th>Дії</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="technicians-table"></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-dialog-title">
+        <form id="account-form" class="account-form" novalidate>
+            <h2 id="account-dialog-title">Обліковий запис</h2>
+            <p id="account-dialog-subtitle" class="account-subtitle"></p>
+
+            <div id="account-login-group" class="account-field">
+                <label for="account-login">Логін</label>
+                <input
+                    type="text"
+                    id="account-login"
+                    placeholder="Наприклад: petrenko"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+            </div>
+
+            <div class="account-field">
+                <label for="account-password">Пароль</label>
+                <input
+                    type="password"
+                    id="account-password"
+                    placeholder="Щонайменше 6 символів"
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <div class="account-field">
+                <label for="account-password-confirm">Повторіть пароль</label>
+                <input
+                    type="password"
+                    id="account-password-confirm"
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <p class="account-hint">
+                Пароль зберігається лише у вигляді хешу — переглянути його потім буде неможливо.
+                Передайте логін і пароль майстру одразу.
+            </p>
+
+            <p id="account-error" class="account-error" hidden></p>
+
+            <div class="account-actions">
+                <button type="button" id="account-cancel" class="ui-btn ui-btn-cancel">Скасувати</button>
+                <button type="submit" id="account-submit" class="ui-btn ui-btn-confirm">Створити</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="../js/auth.js"></script>
+
+    <script src="../js/ui.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/technicians.js"></script>
+    <script src="../js/tableSort.js"></script>
+</body>
+</html>

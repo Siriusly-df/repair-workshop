@@ -1,0 +1,151 @@
+#add-device-btn {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: 0.2s;
+}
+
+#add-device-btn:hover {
+    background: #1d4ed8;
+}
+
+.device-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin-bottom: 25px;
+}
+
+.device-form[hidden] {
+    display: none;
+}
+
+.device-form h3 {
+    margin-bottom: 5px;
+}
+
+.device-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.device-form input,
+.device-form select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+.device-form input:focus,
+.device-form select:focus {
+    border-color: #2563eb;
+}
+
+.device-form button {
+    padding: 11px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #2563eb;
+    color: white;
+    transition: 0.2s;
+}
+
+.device-form button[type="submit"]:hover {
+    background: #1d4ed8;
+}
+
+.device-form button[type="button"] {
+    background: #64748b;
+}
+
+.device-form button[type="button"]:hover {
+    background: #475569;
+}
+
+.edit-btn,
+.delete-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    font-size: 12px;
+    margin: 2px;
+    transition: 0.2s;
+}
+
+.edit-btn {
+    background: #2563eb;
+}
+
+.edit-btn:hover {
+    background: #1d4ed8;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+
+.devices-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 12px;
+    margin: 20px 0;
+    align-items: center;
+}
+
+.devices-filters input,
+.devices-filters select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.devices-filters button {
+    padding: 10px 14px;
+    white-space: nowrap;
+}
+
+#devices-count {
+    margin: 10px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .devices-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .devices-filters input {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 500px) {
+    .devices-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .devices-filters input {
+        grid-column: auto;
+    }
+}

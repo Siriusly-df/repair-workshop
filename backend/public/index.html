@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Головна | Repair Workshop</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="app">
+        <div id="sidebar-container"></div>
+        <main class="main-content">
+            <div id="page-header" class="dashboard-header">
+                <div>
+                    <h1>Головна</h1>
+                    <p>Інформаційна система ремонтної майстерні</p>
+                </div>
+                <span id="today" class="dashboard-date"></span>
+            </div>
+
+            <div id="dashboard-error" class="dashboard-error" hidden>
+                Не вдалося завантажити статистику. Перевірте підключення до сервера.
+            </div>
+
+            <section class="stats-grid">
+                <article class="stat-card stat-pending">
+                    <span class="stat-label">Очікують виконання</span>
+                    <strong class="stat-value" id="stat-pending">—</strong>
+                    <span class="stat-note">прийняті, ремонт не розпочато</span>
+                </article>
+
+                <article class="stat-card stat-progress">
+                    <span class="stat-label">У процесі</span>
+                    <strong class="stat-value" id="stat-progress">—</strong>
+                    <span class="stat-note">зараз у роботі майстрів</span>
+                </article>
+
+                <article class="stat-card stat-completed">
+                    <span class="stat-label" id="stat-completed-label">Завершено за місяць</span>
+                    <strong class="stat-value" id="stat-completed">—</strong>
+                    <span class="stat-note" id="stat-completed-prev"></span>
+                </article>
+
+                <article class="stat-card stat-revenue">
+                    <span class="stat-label" id="stat-revenue-label">Виручка за місяць</span>
+                    <strong class="stat-value" id="stat-revenue">—</strong>
+                    <span class="stat-note" id="stat-revenue-prev"></span>
+                </article>
+            </section>
+
+            <section class="dashboard-columns">
+                <div class="content dashboard-panel">
+                    <div class="panel-header">
+                        <h2>Замовлення без майстра</h2>
+                        <span class="panel-count" id="unassigned-count"></span>
+                    </div>
+                    <ul class="unassigned-list" id="unassigned-list"></ul>
+                    <a href="pages/orders.html" class="panel-link">Перейти до замовлень →</a>
+                </div>
+
+                <div class="content dashboard-panel">
+                    <div class="panel-header">
+                        <h2>Завантаженість майстрів</h2>
+                        <span class="panel-hint">активні замовлення</span>
+                    </div>
+                    <ul class="technician-load" id="technician-load"></ul>
+                </div>
+            </section>
+
+            <section class="content dashboard-panel">
+                <div class="panel-header">
+                    <h2>Останні замовлення</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Клієнт</th>
+                            <th>Пристрій</th>
+                            <th>Статус</th>
+                            <th>Прийнято</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-orders"></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+
+    <script src="js/ui.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

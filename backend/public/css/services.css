@@ -1,0 +1,124 @@
+#add-service-btn {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: 0.2s;
+}
+
+#add-service-btn:hover {
+    background: #1d4ed8;
+}
+
+.service-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin-bottom: 25px;
+}
+
+.service-form[hidden] {
+    display: none;
+}
+
+.service-form h3 {
+    margin-bottom: 5px;
+}
+
+.service-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.service-form input,
+.service-form textarea {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    resize: vertical;
+}
+
+.service-form input:focus,
+.service-form textarea:focus {
+    border-color: #2563eb;
+}
+
+.service-form button {
+    padding: 11px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #2563eb;
+    color: white;
+    transition: 0.2s;
+}
+
+.service-form button[type="submit"]:hover {
+    background: #1d4ed8;
+}
+
+.service-form button[type="button"] {
+    background: #64748b;
+}
+
+.service-form button[type="button"]:hover {
+    background: #475569;
+}
+
+.services-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 12px;
+    margin: 20px 0;
+    align-items: center;
+}
+
+.services-filters input,
+.services-filters select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.services-filters button {
+    padding: 10px 14px;
+    white-space: nowrap;
+}
+
+#services-count {
+    margin: 10px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .services-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .services-filters input {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 500px) {
+    .services-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .services-filters input {
+        grid-column: auto;
+    }
+}

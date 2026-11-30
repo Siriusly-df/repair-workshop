@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вхід | Repair Workshop</title>
+
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <main class="login-page">
+        <section class="login-card" aria-labelledby="login-title">
+            <div class="login-brand">
+                <span class="login-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m14.7 6.3 3 3M5 19l7.2-7.2M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L15 12l-3-3z"/>
+                    </svg>
+                </span>
+                <span>
+                    <strong>Repair Workshop</strong>
+                    <small>СЕРВІСНИЙ ЦЕНТР</small>
+                </span>
+            </div>
+
+            <h1 id="login-title">Вхід у систему</h1>
+            <p class="login-subtitle">Інформаційна система ремонтної майстерні</p>
+
+            <div class="login-notice" id="login-notice" hidden></div>
+
+            <form id="login-form" novalidate>
+                <label for="login">Логін</label>
+                <input type="text" id="login" autocomplete="username" autofocus>
+
+                <label for="password">Пароль</label>
+                <input type="password" id="password" autocomplete="current-password">
+
+                <div class="login-error" id="login-error" role="alert" hidden></div>
+
+                <button type="submit" id="login-btn">Увійти</button>
+            </form>
+
+            <div class="login-demo">
+                <strong>Демо-облікові записи</strong>
+                <span>Адміністратор: <code>admin</code> / <code>admin123</code></span>
+                <span>Майстер: <code>honcharenko</code> / <code>master123</code></span>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

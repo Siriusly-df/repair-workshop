@@ -1,0 +1,105 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  client_id  Int       @id @default(autoincrement())
+  full_name  String    @db.VarChar(150)
+  phone      String    @unique(map: "clients_phone_key") @db.VarChar(20)
+  email      String?   @db.VarChar(150)
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+
+  devices Device[]
+
+  @@map("clients")
+}
+
+model Technician {
+  technician_id  Int     @id @default(autoincrement())
+  full_name      String  @db.VarChar(150)
+  phone          String  @unique(map: "technicians_phone_key") @db.VarChar(20)
+  email          String? @db.VarChar(150)
+  specialization String  @db.VarChar(150)
+  is_active      Boolean @default(true)
+
+  repair_orders RepairOrder[]
+  user          User?
+
+  @@map("technicians")
+}
+
+model User {
+  user_id       Int       @id @default(autoincrement())
+  login         String    @unique(map: "users_login_key") @db.VarChar(50)
+  password_hash String    @db.VarChar(100)
+  role          String    @db.VarChar(20)
+  technician_id Int?      @unique(map: "users_technician_id_key")
+  is_active     Boolean   @default(true)
+  created_at    DateTime? @default(now()) @db.Timestamp(6)
+
+  technician Technician? @relation(fields: [technician_id], references: [technician_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_users_technicians")
+
+  @@map("users")
+}
+
+model Service {
+  service_id   Int     @id @default(autoincrement())
+  service_name String  @db.VarChar(150)
+  description  String?
+  base_price   Decimal @db.Decimal(10, 2)
+
+  order_services OrderService[]
+
+  @@map("services")
+}
+
+model Device {
+  device_id     Int     @id @default(autoincrement())
+  client_id     Int
+  device_type   String  @db.VarChar(100)
+  brand         String  @db.VarChar(100)
+  model         String  @db.VarChar(150)
+  serial_number String? @unique(map: "devices_serial_number_key") @db.VarChar(100)
+
+  client        Client        @relation(fields: [client_id], references: [client_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_devices_clients")
+  repair_orders RepairOrder[]
+
+  @@map("devices")
+}
+
+model RepairOrder {
+  order_id            Int       @id @default(autoincrement())
+  device_id           Int
+  technician_id       Int?
+  problem_description String
+  parts_cost          Decimal   @default(0) @db.Decimal(10, 2)
+  status              String    @default("Pending") @db.VarChar(30)
+  received_at         DateTime? @default(now()) @db.Timestamp(6)
+  completed_at        DateTime? @db.Timestamp(6)
+
+  device         Device         @relation(fields: [device_id], references: [device_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_orders_devices")
+  technician     Technician?    @relation(fields: [technician_id], references: [technician_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_orders_technicians")
+  order_services OrderService[]
+
+  @@map("repair_orders")
+}
+
+model OrderService {
+  order_id   Int
+  service_id Int
+  quantity   Int     @default(1)
+  unit_price Decimal @db.Decimal(10, 2)
+
+  order   RepairOrder @relation(fields: [order_id], references: [order_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_order_services_orders")
+  service Service     @relation(fields: [service_id], references: [service_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_order_services_services")
+
+  @@id([order_id, service_id])
+  @@map("order_services")
+}
+

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Клієнти | Repair Workshop</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/ui.css">
+    <link rel="stylesheet" href="../css/clients.css">
+</head>
+<body>
+    <div class="app">
+        <div id="sidebar-container"></div>
+        <main class="main-content">
+            <div id="page-header">
+                <h1>Клієнти</h1>
+                <p>Управління клієнтами ремонтної майстерні</p>
+            </div>
+
+            <section class="content">
+                <button type="button" id="add-client-btn" class="btn-primary admin-only">
+                    Додати клієнта
+                </button>
+
+                <form id="client-form" class="client-form" hidden>
+                    <h3>Новий клієнт</h3>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        placeholder="ПІБ клієнта"
+                        required
+                    >
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Номер телефону"
+                        required
+                    >
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Email"
+                    >
+                    <button type="submit" class="btn-primary">Зберегти</button>
+                    <button type="button" id="cancel-btn" class="btn-secondary">Скасувати</button>
+                </form>
+
+                <div class="client-filters">
+                    <input
+                        type="text"
+                        id="client-search"
+                        placeholder="Пошук за ім'ям або телефоном..."
+                    >
+                </div>
+                <table class="sortable-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>ПІБ</th>
+                            <th>Телефон</th>
+                            <th>Email</th>
+                            <th>Дії</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="clients-table"></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="client-card" class="client-card">
+        <div class="card-header">
+            <div>
+                <h2 id="card-name">Картка клієнта</h2>
+                <div class="card-contacts" id="card-contacts"></div>
+            </div>
+            <button type="button" class="card-close" id="card-close" aria-label="Закрити">×</button>
+        </div>
+
+        <div class="card-body" id="card-body">
+            <div class="card-loading">Завантаження...</div>
+        </div>
+    </dialog>
+    <script src="../js/auth.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/clientCard.js"></script>
+    <script src="../js/clients.js"></script>
+    <script src="../js/tableSort.js"></script>
+
+</body>
+</html>

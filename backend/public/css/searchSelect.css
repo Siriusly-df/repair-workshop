@@ -1,0 +1,129 @@
+.ss {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.ss .ss-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 36px;
+    background: #ffffff;
+    text-overflow: ellipsis;
+}
+
+.ss .ss-input:disabled {
+    background: #f1f5f9;
+    cursor: not-allowed;
+}
+
+.ss button.ss-toggle[type="button"],
+.ss button.ss-toggle[type="button"]:hover {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.ss-toggle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid #475569;
+    border-bottom: 2px solid #475569;
+    transform: translate(-50%, -70%) rotate(45deg);
+    transition: transform 0.15s;
+}
+
+.ss.is-open .ss-toggle::before {
+    transform: translate(-50%, -30%) rotate(-135deg);
+}
+
+.ss .ss-native {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ss-list {
+    position: absolute;
+    z-index: 50;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 280px;
+    margin: 0;
+    padding: 4px;
+    overflow-y: auto;
+    list-style: none;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+    text-align: left;
+}
+
+.ss-list[hidden] {
+    display: none;
+}
+
+.ss-option {
+    padding: 9px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #1e293b;
+    cursor: pointer;
+    line-height: 1.35;
+}
+
+.ss-option.is-active {
+    background: #eff6ff;
+}
+
+.ss-option.is-selected {
+    font-weight: 600;
+    color: #1d4ed8;
+}
+
+.ss-empty,
+.ss-more {
+    padding: 9px 10px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.ss-more {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 4px;
+}
+
+.ss.is-invalid .ss-input {
+    border-color: #dc2626;
+}
+
+.ss.just-added .ss-input {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+}
+
+.device-picker .ss {
+    flex: 1;
+}
