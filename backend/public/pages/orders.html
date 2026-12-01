@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -206,6 +207,15 @@
             </div>
         </main>
     </div>
+
+    <!-- Вікно перегляду деталей замовлення (для адміністратора й майстра) -->
+    <dialog id="order-details" class="order-details" aria-labelledby="order-details-title">
+        <div class="order-details-header">
+            <h2 id="order-details-title">Замовлення</h2>
+            <button type="button" class="order-details-close" aria-label="Закрити">×</button>
+        </div>
+        <div id="order-details-body" class="order-details-body"></div>
+    </dialog>
 
     <script src="../js/auth.js"></script>
 

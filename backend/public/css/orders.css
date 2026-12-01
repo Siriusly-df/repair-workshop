@@ -231,7 +231,10 @@
 
 .order-actions {
     display: flex;
-    gap: 7px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    min-width: 96px;
 }
 
 .order-actions button {
@@ -298,6 +301,8 @@
         width: 100%;
     }
 }
+
+/* ---------- Вибір пристрою + швидке додавання ---------- */
 
 .device-picker {
     display: flex;
@@ -391,6 +396,8 @@
     gap: 10px;
 }
 
+/* ---------- Статус як випадаючий список у таблиці ---------- */
+
 .status-select {
     padding: 6px 26px 6px 10px;
     border: 1px solid transparent;
@@ -439,4 +446,186 @@
     .quick-grid {
         grid-template-columns: minmax(0, 1fr);
     }
+}
+
+
+/* ---------- Кнопка «Деталі» ---------- */
+
+.order-actions .details-order-btn {
+    background: #ffffff;
+    color: #1d4ed8;
+    border: 1px solid #93c5fd;
+}
+
+.order-actions .details-order-btn:hover {
+    background: #eff6ff;
+}
+
+/* ---------- Вікно деталей замовлення ---------- */
+
+.order-details {
+    width: min(620px, calc(100vw - 32px));
+    max-height: calc(100vh - 48px);
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+}
+
+.order-details::backdrop {
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.order-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.order-details-header h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.order-details-close {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.order-details-close:hover {
+    background: #e2e8f0;
+}
+
+.order-details-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px 22px 22px;
+}
+
+.od-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 20px;
+}
+
+.od-field span {
+    display: block;
+    margin-bottom: 3px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.od-field strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.od-problem {
+    padding: 12px 14px;
+    border-left: 4px solid #2563eb;
+    border-radius: 8px;
+    background: #eff6ff;
+}
+
+.od-problem span {
+    display: block;
+    margin-bottom: 4px;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.od-problem p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+}
+
+.od-section-title {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.od-services {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.od-services th,
+.od-services td {
+    padding: 8px 6px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    text-align: left;
+}
+
+.od-services th {
+    color: #64748b;
+    font-weight: 600;
+}
+
+.od-services td:not(:first-child),
+.od-services th:not(:first-child) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.od-empty {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.od-totals {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 14px;
+}
+
+.od-totals div {
+    display: flex;
+    justify-content: space-between;
+}
+
+.od-totals .od-total {
+    padding-top: 6px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.od-loading {
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .od-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Вартість — в один рядок */
+#orders-table-body td:nth-child(7) {
+    white-space: nowrap;
 }

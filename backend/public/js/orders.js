@@ -72,6 +72,7 @@ async function loadDevices() {
             option.textContent =
                 `${device.brand} ${device.model} (${device.device_type}) — ${device.client_name}`;
 
+            // серійний номер не показується в підписі, але за ним можна шукати
             option.dataset.search = device.serial_number || '';
 
             deviceSelect.appendChild(option);
@@ -101,6 +102,8 @@ async function loadTechnicians() {
             if (technician.is_active) {
                 option.textContent = technician.full_name;
             } else {
+                // Звільнених не можна обрати для нового замовлення,
+                // але опція потрібна, щоб коректно відкрити старе замовлення
                 option.textContent = `${technician.full_name} (звільнений)`;
                 option.hidden = true;
             }
@@ -263,6 +266,7 @@ function formatDate(date) {
     return new Date(date).toLocaleDateString('uk-UA');
 }
 
+// Порядок статусів для сортування таблиці
 const STATUS_ORDER = {
     'Pending': 1,
     'In Progress': 2,
@@ -278,6 +282,7 @@ function renderStatusOptions(currentStatus) {
     `).join('');
 }
 
+// Швидка зміна статусу прямо з таблиці
 async function changeOrderStatus(select) {
     const orderId = Number(select.dataset.id);
     const order = orders.find(item => item.order_id === orderId);
@@ -316,6 +321,7 @@ async function changeOrderStatus(select) {
         order.status = result.order.status;
         order.completed_at = result.order.completed_at;
 
+        // Якщо це замовлення зараз відкрите у формі — оновлюємо і там
         if (Number(orderIdInput.value) === orderId) {
             statusSelect.value = order.status;
         }
@@ -332,6 +338,7 @@ async function changeOrderStatus(select) {
     }
 }
 
+// Загрузка заказов
 async function loadOrders() {
     try {
         orders = await fetchData(`${API_URL}/orders`);
@@ -422,6 +429,14 @@ function renderOrders() {
 
                 <td>
                     <div class="order-actions">
+                        <button
+                            type="button"
+                            class="details-order-btn"
+                            data-id="${order.order_id}"
+                        >
+                            Деталі
+                        </button>
+
                         <button
                             type="button"
                             class="edit-order-btn"
@@ -631,8 +646,13 @@ ordersTableBody.addEventListener('change', event => {
 });
 
 ordersTableBody.addEventListener('click', event => {
+    const detailsButton = event.target.closest('.details-order-btn');
     const editButton = event.target.closest('.edit-order-btn');
     const deleteButton = event.target.closest('.delete-order-btn');
+
+    if (detailsButton) {
+        showOrderDetails(detailsButton.dataset.id);
+    }
 
     if (editButton) {
         editOrder(editButton.dataset.id);
@@ -643,7 +663,120 @@ ordersTableBody.addEventListener('click', event => {
     }
 });
 
+// ---------------------------------------------------------------
+// Деталі замовлення: опис проблеми, послуги та вартість.
+// Майстер бачить тут, що саме потрібно зробити з пристроєм.
+// ---------------------------------------------------------------
+
+const detailsDialog = document.getElementById('order-details');
+const detailsTitle = document.getElementById('order-details-title');
+const detailsBody = document.getElementById('order-details-body');
+
+function detailsField(label, value) {
+    return `
+        <div class="od-field">
+            <span>${label}</span>
+            <strong>${escapeHTML(value)}</strong>
+        </div>
+    `;
+}
+
+async function showOrderDetails(orderId) {
+    const listItem = orders.find(order => String(order.order_id) === String(orderId));
+
+    if (!listItem) return;
+
+    detailsTitle.textContent = `Замовлення №${listItem.order_id}`;
+    detailsBody.innerHTML = '<p class="od-loading">Завантаження...</p>';
+    detailsDialog.showModal();
+
+    try {
+        // Повні дані замовлення разом із переліком послуг
+        const order = await fetchData(`${API_URL}/orders/${orderId}`);
+
+        const services = order.services || [];
+        const servicesCost = services.reduce(
+            (sum, item) => sum + Number(item.quantity) * Number(item.unit_price), 0
+        );
+        const partsCost = Number(order.parts_cost || 0);
+
+        const servicesHTML = services.length
+            ? `
+                <table class="od-services">
+                    <thead>
+                        <tr>
+                            <th>Послуга</th>
+                            <th>Кількість</th>
+                            <th>Ціна</th>
+                            <th>Сума</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${services.map(item => `
+                            <tr>
+                                <td>${escapeHTML(item.service_name)}</td>
+                                <td>${item.quantity}</td>
+                                <td>${formatPrice(item.unit_price)}</td>
+                                <td>${formatPrice(Number(item.quantity) * Number(item.unit_price))}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `
+            : '<p class="od-empty">Послуги ще не додані</p>';
+
+        detailsBody.innerHTML = `
+            <div class="od-grid">
+                ${detailsField('Клієнт', listItem.client_name)}
+                ${detailsField('Телефон', listItem.client_phone || '—')}
+                ${detailsField('Пристрій', `${listItem.device_type} ${listItem.brand} ${listItem.model}`)}
+                ${detailsField('Майстер', listItem.technician_name || 'Не призначено')}
+                ${detailsField('Дата прийому', formatDate(order.received_at))}
+                ${detailsField('Статус', getStatusName(order.status))}
+                ${order.completed_at ? detailsField('Дата завершення', formatDate(order.completed_at)) : ''}
+            </div>
+
+            <div class="od-problem">
+                <span>Опис несправності</span>
+                <p>${escapeHTML(order.problem_description)}</p>
+            </div>
+
+            <div>
+                <h3 class="od-section-title">Роботи за замовленням</h3>
+                ${servicesHTML}
+            </div>
+
+            <div class="od-totals">
+                <div><span>Послуги</span><span>${formatPrice(servicesCost)}</span></div>
+                <div><span>Запчастини</span><span>${formatPrice(partsCost)}</span></div>
+                <div class="od-total"><span>Разом</span><span>${formatPrice(servicesCost + partsCost)}</span></div>
+            </div>
+        `;
+
+    } catch (error) {
+        console.error(error);
+        detailsBody.innerHTML = `<p class="od-empty">${escapeHTML(error.message || 'Не вдалося завантажити замовлення')}</p>`;
+    }
+}
+
+function closeOrderDetails() {
+    if (detailsDialog.open) {
+        detailsDialog.close();
+    }
+}
+
+detailsDialog.querySelector('.order-details-close').addEventListener('click', closeOrderDetails);
+
+// Клік по затемненому фону поза вікном
+detailsDialog.addEventListener('click', event => {
+    if (event.target === detailsDialog) {
+        closeOrderDetails();
+    }
+});
+
 async function init() {
+    // Майстер бачить лише свої замовлення і може змінювати їм статус,
+    // тому дані для форми створення замовлення йому не потрібні
     if (!window.isAdmin) {
         document.querySelector('#page-header h1').textContent = 'Мої замовлення';
         document.querySelector('#page-header p').textContent =
