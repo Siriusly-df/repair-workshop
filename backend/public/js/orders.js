@@ -663,10 +663,6 @@ ordersTableBody.addEventListener('click', event => {
     }
 });
 
-// ---------------------------------------------------------------
-// Деталі замовлення: опис проблеми, послуги та вартість.
-// Майстер бачить тут, що саме потрібно зробити з пристроєм.
-// ---------------------------------------------------------------
 
 const detailsDialog = document.getElementById('order-details');
 const detailsTitle = document.getElementById('order-details-title');
@@ -767,7 +763,6 @@ function closeOrderDetails() {
 
 detailsDialog.querySelector('.order-details-close').addEventListener('click', closeOrderDetails);
 
-// Клік по затемненому фону поза вікном
 detailsDialog.addEventListener('click', event => {
     if (event.target === detailsDialog) {
         closeOrderDetails();
@@ -775,8 +770,6 @@ detailsDialog.addEventListener('click', event => {
 });
 
 async function init() {
-    // Майстер бачить лише свої замовлення і може змінювати їм статус,
-    // тому дані для форми створення замовлення йому не потрібні
     if (!window.isAdmin) {
         document.querySelector('#page-header h1').textContent = 'Мої замовлення';
         document.querySelector('#page-header p').textContent =

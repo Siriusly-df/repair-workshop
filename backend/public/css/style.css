@@ -254,10 +254,6 @@ th.sortable:focus-visible {
     outline-offset: -3px;
 }
 
-/* ---------- Інтерфейс за роллю користувача ----------
-   Майстру не показуємо кнопок, які він не може використати.
-   Права все одно перевіряє сервер — це лише зручність. */
-
 .role-technician .admin-only,
 .role-technician .edit-btn,
 .role-technician .delete-btn,
@@ -266,7 +262,6 @@ th.sortable:focus-visible {
     display: none !important;
 }
 
-/* Майстру не потрібні колонки «Майстер» (це завжди він) і порожня «Дії» */
 .role-technician .orders-list-section th:nth-child(4),
 .role-technician .orders-list-section td:nth-child(4),
 .role-technician table:has(#devices-table) th:last-child,
